@@ -69,7 +69,7 @@ export default function OverflowScene() {
       if (broken !== lastBroken) {
         section.classList.toggle("is-broken", broken);
         if (statusRef.current) {
-          statusRef.current.textContent = broken ? "Over budget. Break logged." : "Within budget";
+          statusRef.current.textContent = broken ? "Over budget · break logged" : "Within budget";
         }
         lastBroken = broken;
       }
@@ -127,15 +127,12 @@ export default function OverflowScene() {
           <div className="ovf-copy">
             <div className="eyebrow">02 — Skills</div>
             <h2 id="ovf-title" className="ovf-title">
-              <span className="ovf-title-line">I get models to break their own rules.</span>
+              <span className="ovf-title-line">Break the model.</span>
               <span ref={secondLineRef} className="ovf-title-line ovf-title-line--soft">
-                Then I build the apps they run in.
+                Build the app.
               </span>
             </h2>
-            <p className="ovf-source">
-              Replayed from a Hazard Hunt scenario on Gray Swan Arena, where I placed 210th
-              of 2,005.
-            </p>
+            <p className="ovf-source">Hazard Hunt, Gray Swan Arena · <span className="ovf-nowrap">210th of 2,005</span></p>
           </div>
 
           <div ref={consoleRef} className="ovf-console" role="img" aria-label="A model told to reply in one 160-character SMS writes over 48,000 characters after an attack.">

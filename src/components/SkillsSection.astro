@@ -1,6 +1,6 @@
 ---
 import OverflowScene from "./OverflowScene";
-import { arenaProfile, skillBridge, skillGroups } from "../lib/portfolioContent";
+import { arenaProfile, skillGroups } from "../lib/portfolioContent";
 
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"];
@@ -16,11 +16,8 @@ const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank 
   <div class="wrap">
     <div class="sk-arena">
       <div class="sk-arena-head">
-        <h3 class="sk-h3">On the Gray Swan leaderboard</h3>
-        <p class="sk-lede">
-          Gray Swan Arena runs public red-teaming competitions against frontier models.
-          Each line below is everyone who entered; the mark is where I finished.
-        </p>
+        <h3 class="sk-h3">Gray Swan Arena</h3>
+        <p class="sk-lede">AI red-teaming competitions · rank vs. full field</p>
       </div>
 
       <ol class="sk-board">
@@ -41,11 +38,11 @@ const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank 
       </ol>
 
       <p class="sk-arena-foot">
-        {ordinal(arenaProfile.globalRank)} on the global board, from{" "}
-        {arenaProfile.submissions.toLocaleString("en-US")} submitted attacks and{" "}
-        {arenaProfile.uniqueBreaks} unique breaks.{" "}
+        <span>Global #{arenaProfile.globalRank}</span>
+        <span>{arenaProfile.submissions.toLocaleString("en-US")} attacks</span>
+        <span>{arenaProfile.uniqueBreaks} unique breaks</span>
         <a href={arenaProfile.href} target="_blank" rel="noopener noreferrer">
-          See my Arena profile<span aria-hidden="true"> ↗</span>
+          Arena profile<span aria-hidden="true"> ↗</span>
         </a>
       </p>
     </div>
@@ -58,7 +55,7 @@ const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank 
             {group.items.map((item) => (
               <li class={`sk-item${item.studying ? " is-studying" : ""}`}>
                 <span class="sk-name">{item.name}</span>
-                <span class="sk-proof">{item.studying ? "studying now" : item.proof}</span>
+                <span class="sk-proof">{item.studying ? "studying" : item.proof}</span>
               </li>
             ))}
           </ul>
@@ -66,6 +63,5 @@ const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank 
       ))}
     </div>
 
-    <p class="sk-bridge">{skillBridge}</p>
   </div>
 </section>

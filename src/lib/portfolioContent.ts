@@ -261,7 +261,7 @@ export const arenaProfile = {
 export const skillGroups: SkillGroup[] = [
   {
     key: "break",
-    title: "What I break",
+    title: "Break",
     items: [
       { name: "Jailbreaks and guardrail bypass", proof: "Gray Swan Arena" },
       { name: "Direct and indirect prompt injection", proof: "Gray Swan Arena" },
@@ -275,7 +275,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     key: "build",
-    title: "What I build",
+    title: "Build",
     items: [
       { name: "React, Next.js and TypeScript", proof: "SmartMath" },
       { name: "Bun and Elysia APIs", proof: "Village Security" },
@@ -289,13 +289,10 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const skillBridge =
-  "The overlap is the point. I threat-model the feature, draw the API boundary around the model, and ship the patch for whatever I break.";
-
-export const workLines = ["Experience across", "<em>building software and breaking AI.</em>"];
+export const workLines = ["Selected", "<em>work.</em>"];
 
 export const uiWorkIntro =
-  "Projects I designed and built end to end, from the first screen to the last page. Building the whole interface is how I learn where an application's trust boundaries really sit.";
+  "Designed and built end to end.";
 
 export const uiWorks: UiWork[] = [
   {
@@ -303,7 +300,7 @@ export const uiWorks: UiWork[] = [
     title: "SmartMath",
     kind: "AI learning platform",
     description:
-      "A Thai math-learning platform for CMU students. I designed it as a set of services with separate student and admin interfaces, authenticated API orchestration, streamed RAG tutoring through Kapi the AI helper, and durable background quiz generation. The whole UI is documented as a design system, with every route drawn as a screen.",
+      "Math learning for CMU students. Student and admin apps, authenticated API orchestration, streamed RAG tutor (Kapi), durable quiz generation, full design system.",
     tags: ["Product UI", "Design system", "AI / RAG"],
     shot: {
       src: "/assets/work-smartmath-landing.webp",
@@ -325,7 +322,7 @@ export const uiWorks: UiWork[] = [
     title: "ALLCATFISH",
     kind: "Fashion e-commerce store",
     description:
-      "An online store for the Allenaissance collection. A pinned cinematic hero floats Renaissance props around the model in 3D, then hands off to the shop, product pages with size selection, a bag, a journal and the brand story.",
+      "Store for the Allenaissance collection. Pinned 3D hero with Renaissance props, shop, product pages with sizes, bag, journal, brand story.",
     tags: ["E-commerce", "Scroll motion", "3D parallax"],
     shot: {
       src: "/assets/work-allcatfish.webp",
@@ -344,7 +341,7 @@ export const uiWorks: UiWork[] = [
     title: "Nimbus",
     kind: "Self-learning platform",
     description:
-      "A learning platform where a small 3D island is the course map: every building is a lesson with a short quiz inside, and the island fills up as you learn. Twelve painted skies are generated and animated live on canvas.",
+      "Course map as a 3D island. One building per lesson, quiz inside, island grows with progress. Twelve painted skies animated live on canvas.",
     tags: ["3D world", "Canvas", "Learning"],
     shot: {
       src: "/assets/work-nimbus.webp",
@@ -480,7 +477,7 @@ const smartMathCaseStudy: CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [smartMathCaseStudy, villageCaseStudy];
 
-export const contactLines = ["Open to", "<em>AI red team &amp; full-stack work.</em>"];
+export const contactLines = ["Open to", "<em>AI red team &amp; full-stack roles.</em>"];
 
 export const contactLinks: ContactLink[] = [
   {

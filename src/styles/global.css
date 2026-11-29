@@ -5460,6 +5460,10 @@ footer.foot {
     display: block;
 }
 
+.ovf-nowrap {
+    white-space: nowrap;
+}
+
 .ovf-title-line--soft {
     margin-top: 0.22em;
     font-style: italic;
@@ -5831,6 +5835,9 @@ section.sk {
 }
 
 .sk-arena-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
     margin: 22px 0 0;
     font-size: 15px;
     line-height: 1.6;
