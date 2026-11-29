@@ -244,18 +244,36 @@ export const skillLines = ["Break it first,", "<em>then build it right.</em>"];
 export const skillIntro =
   "I attack AI features the way an adversary would — and because I build full-stack products myself, I know where the seams are and how to ship the fix.";
 
+export interface ArenaStat {
+  value: string;
+  label: string;
+}
+
+/** Gray Swan Arena — competitive AI red-teaming against frontier models. */
+export const arenaProfile = {
+  name: "Gray Swan Arena",
+  href: "https://app.grayswan.ai/arena/user/6aed3d9011ba1f4d423db542",
+  note: "1,989 attack submissions · 53 unique breaks in the last year",
+  stats: [
+    { value: "#70", label: "of 924 · Lucky Break: Payday" },
+    { value: "#210", label: "of 2,005 · Hazard Hunt Nov '26" },
+    { value: "#459", label: "Global rank" },
+  ] as ArenaStat[],
+};
+
 export const skillGroups: SkillGroup[] = [
   {
     key: "break",
     label: "01 / Break",
     title: "AI Red Team",
-    blurb: "Finding how LLM apps fail before someone else does.",
+    blurb: "Breaking frontier models in public competitions, and LLM apps before someone else does.",
     items: [
+      { name: "Jailbreaks & guardrail bypass on frontier models", proof: "Gray Swan Arena", level: "practiced" },
+      { name: "Prompt injection — direct & indirect", proof: "Gray Swan Arena", level: "practiced" },
+      { name: "Agent resource exhaustion — loops, fan-out, token budgets", proof: "Hazard Hunt", level: "practiced" },
       { name: "Threat modeling AI features (STRIDE)", proof: "API Keys write-up", level: "practiced" },
       { name: "RAG input-boundary review", proof: "SmartMath", level: "practiced" },
       { name: "Web app testing — IDOR, SSRF, auth flaws", proof: "Web pentest", level: "practiced" },
-      { name: "Prompt injection — direct & indirect", proof: "Studying", level: "studying" },
-      { name: "Jailbreaks & guardrail bypass", proof: "Studying", level: "studying" },
       { name: "System-prompt & RAG data leakage", proof: "Studying", level: "studying" },
       { name: "Insecure tool use in agents", proof: "Studying", level: "studying" },
     ],

@@ -1,6 +1,6 @@
 ---
 import { RiseIn, LineReveal } from "./Reveal";
-import { skillGroups, skillIntro, skillLines } from "../lib/portfolioContent";
+import { arenaProfile, skillGroups, skillIntro, skillLines } from "../lib/portfolioContent";
 ---
 
 <section id="skills" class="content skills">
@@ -25,6 +25,28 @@ import { skillGroups, skillIntro, skillLines } from "../lib/portfolioContent";
           <div class="skills-col-label">{group.label}</div>
           <h3 class="skills-col-title">{group.title}</h3>
           <p class="skills-col-blurb">{group.blurb}</p>
+          {group.key === "break" && (
+            <a
+              class="skills-arena"
+              href={arenaProfile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="skills-arena-head">
+                <span>{arenaProfile.name}</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+              <span class="skills-arena-stats">
+                {arenaProfile.stats.map((stat) => (
+                  <span class="skills-arena-stat">
+                    <span class="skills-arena-value">{stat.value}</span>
+                    <span class="skills-arena-label">{stat.label}</span>
+                  </span>
+                ))}
+              </span>
+              <span class="skills-arena-note">{arenaProfile.note}</span>
+            </a>
+          )}
           <ul class="skills-list">
             {group.items.map((item) => (
               <li class={`skills-item skills-item--${item.level}`}>

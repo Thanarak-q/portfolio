@@ -5576,3 +5576,67 @@ footer.foot {
         border-radius: 18px;
     }
 }
+
+.skills-arena {
+    display: block;
+    margin: 18px 0 4px;
+    padding: 16px 16px 14px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #f7ecd6;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skills-arena:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -22px var(--leak-deep);
+}
+
+.skills-arena-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--leak);
+}
+
+.skills-arena-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.skills-arena-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.skills-arena-value {
+    font-family: "Instrument Serif", serif;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.skills-arena-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: rgba(247, 236, 214, 0.62);
+}
+
+.skills-arena-note {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(247, 236, 214, 0.14);
+    font-size: 12.5px;
+    color: rgba(247, 236, 214, 0.75);
+}

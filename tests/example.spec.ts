@@ -46,7 +46,11 @@ test("skills section leads with AI red team and marks studying items", async ({
   await expect(titles).toHaveText(["AI Red Team", "Full-Stack", "Secure AI by design"]);
 
   const breakCol = section.locator(".skills-col--break");
-  await expect(breakCol.locator(".skills-item--practiced").first()).toContainText("Threat modeling");
+  await expect(breakCol.locator(".skills-item--practiced").first()).toContainText("Jailbreaks");
+  const arena = breakCol.locator("a.skills-arena");
+  await expect(arena).toHaveAttribute("href", /app\.grayswan\.ai\/arena\/user\//);
+  await expect(arena).toHaveAttribute("target", "_blank");
+  await expect(arena).toContainText("Gray Swan Arena");
   await expect(breakCol.locator(".skills-item--studying")).not.toHaveCount(0);
   await expect(section).not.toContainText(/%|★/);
 });
