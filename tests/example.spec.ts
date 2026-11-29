@@ -156,7 +156,8 @@ test("writing section shows write-ups as a gallery linking to articles", async (
   }
 });
 
-test("reading bookcase opens each review in a new tab", async ({ page }) => {
+// Reading shelf is parked; re-enable with the section.
+test.skip("reading bookcase opens each review in a new tab", async ({ page }) => {
   await page.goto("/");
 
   const shelf = page.locator("#reading");
@@ -168,7 +169,8 @@ test("reading bookcase opens each review in a new tab", async ({ page }) => {
   await expect(shelf.locator("a.bc-drawer")).toHaveAttribute("target", "_blank");
 });
 
-test("reading page shows a review for every book", async ({ page }) => {
+// Reading shelf is parked; re-enable with the section.
+test.skip("reading page shows a review for every book", async ({ page }) => {
   await page.goto("/reading#practical-ai-security");
 
   await expect(page.getByRole("heading", { level: 1, name: /Books I've read/i })).toBeVisible();

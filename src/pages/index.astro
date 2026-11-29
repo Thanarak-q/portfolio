@@ -7,12 +7,10 @@ import { RiseIn, LineReveal } from "../components/Reveal";
 import WriteupGallery from "../components/WriteupGallery";
 import PyramidFlip from "../components/PyramidFlip";
 import RoleSlide from "../components/RoleSlide";
-import BookShelf from "../components/BookShelf";
 import ProjectReel from "../components/ProjectReel";
 import {
   aboutLines,
   aboutStats,
-  booksRead,
   contactLines,
   contactLinks,
   focusItems,
@@ -94,7 +92,7 @@ import {
 
     <WriteupGallery client:load items={focusItems} />
 
-    <BookShelf client:load books={booksRead} />
+    {/* Reading shelf parked for now — re-add: <BookShelf client:load books={booksRead} /> (see src/pages/_reading.astro) */}
   </section>
 
   <!-- INTERLUDE 2 -->
