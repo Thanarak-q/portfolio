@@ -224,7 +224,7 @@ export const booksRead: BookNote[] = [
   },
 ];
 
-export const workLines = ["Experience across", "<em>building and securing software.</em>"];
+export const workLines = ["Experience across", "<em>building software and breaking AI.</em>"];
 
 export const uiWorkIntro =
   "Projects I designed and built end to end, from the first screen to the last page. Building the whole interface is how I learn where an application's trust boundaries really sit.";
@@ -412,7 +412,7 @@ const smartMathCaseStudy: CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [smartMathCaseStudy, villageCaseStudy];
 
-export const contactLines = ["Open to", "<em>product security work.</em>"];
+export const contactLines = ["Open to", "<em>AI red team &amp; full-stack work.</em>"];
 
 export const contactLinks: ContactLink[] = [
   {

@@ -20,15 +20,15 @@ type AnimType =
 
 const ANIM_FOR_INDEX: AnimType[] = [
   "fadeUp",     // 0  Currently
-  "popBounce",  // 1  Cybersecurity
+  "popBounce",  // 1  AI Red Team
   "rotateIn",   // 2  —
-  "slideLeft",  // 3  running
-  "blurIn",     // 4  Web Pentest
-  "fadeDown",   // 5  engagements
+  "slideLeft",  // 3  probing
+  "blurIn",     // 4  LLM Apps
+  "fadeDown",   // 5  for flaws
   "scaleIn",    // 6  ·
-  "swing",      // 7  and building custom
-  "fadeUp",     // 8  Threat Intel
-  "rotateIn",   // 9  tooling
+  "swing",      // 7  and building
+  "fadeUp",     // 8  Full-Stack
+  "rotateIn",   // 9  products
   "popBounce",  // 10 ✺
 ];
 
@@ -249,13 +249,13 @@ export default function RoleSlide() {
 
         <div ref={lineRef} className="role-slide-line">
           <span className="rs-word"  data-anim="0">Currently</span>
-          <span data-badge data-anim="1" className="rs-badge rs-badge--accent">Cybersecurity</span>
+          <span data-badge data-anim="1" className="rs-badge rs-badge--accent">AI&nbsp;Red&nbsp;Team</span>
 
           <span className="rs-sep"   data-anim="2">—</span>
 
-          <span className="rs-word"  data-anim="3">running</span>
-          <span data-badge data-anim="4" className="rs-badge rs-badge--mute">Web&nbsp;Pentest</span>
-          <span className="rs-word"  data-anim="5">engagements</span>
+          <span className="rs-word"  data-anim="3">probing</span>
+          <span data-badge data-anim="4" className="rs-badge rs-badge--mute">LLM&nbsp;Apps</span>
+          <span className="rs-word"  data-anim="5">for&nbsp;flaws</span>
 
           <span className="rs-sep"   data-anim="6">·</span>
 
@@ -279,10 +279,10 @@ export default function RoleSlide() {
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-            </span>&nbsp;custom
+            </span>
           </span>
-          <span data-badge data-anim="8" className="rs-badge rs-badge--outline">Threat&nbsp;Intel</span>
-          <span className="rs-word"  data-anim="9">tooling</span>
+          <span data-badge data-anim="8" className="rs-badge rs-badge--outline">Full&#8209;Stack</span>
+          <span className="rs-word"  data-anim="9">products</span>
           <span className="rs-star"  data-anim="10" aria-hidden="true">✺</span>
         </div>
       </div>
