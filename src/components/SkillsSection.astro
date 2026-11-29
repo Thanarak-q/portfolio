@@ -1,69 +1,71 @@
 ---
-import { RiseIn, LineReveal } from "./Reveal";
-import { arenaProfile, skillGroups, skillIntro, skillLines } from "../lib/portfolioContent";
+import OverflowScene from "./OverflowScene";
+import { arenaProfile, skillBridge, skillGroups } from "../lib/portfolioContent";
+
+const ordinal = (n: number) => {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n.toLocaleString("en-US")}${s[(v - 20) % 10] || s[v] || s[0]}`;
+};
+const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank / field) * 100));
 ---
 
-<section id="skills" class="content skills">
+<OverflowScene client:load />
+
+<section id="skills-record" class="sk content" aria-label="Skills and competition record">
   <div class="wrap">
-    <RiseIn client:load distance={40}>
-      <div class="eyebrow">02 — Skills</div>
-    </RiseIn>
+    <div class="sk-arena">
+      <div class="sk-arena-head">
+        <h3 class="sk-h3">On the Gray Swan leaderboard</h3>
+        <p class="sk-lede">
+          Gray Swan Arena runs public red-teaming competitions against frontier models.
+          Each line below is everyone who entered; the mark is where I finished.
+        </p>
+      </div>
 
-    <LineReveal client:load className="big-statement skills-statement" lines={skillLines} />
+      <ol class="sk-board">
+        {arenaProfile.challenges.map((c) => (
+          <li class="sk-row" style={`--pos:${(c.rank / c.field) * 100}%`}>
+            <span class="sk-row-name">{c.name}</span>
+            <span class="sk-field" aria-hidden="true">
+              <span class="sk-field-line"></span>
+              <span class="sk-field-trail"></span>
+              <span class="sk-field-mark"></span>
+            </span>
+            <span class="sk-row-rank">
+              <strong>{ordinal(c.rank)}</strong> of {c.field.toLocaleString("en-US")}
+              <span class="sk-row-top">top {topPercent(c.rank, c.field)}%</span>
+            </span>
+          </li>
+        ))}
+      </ol>
 
-    <RiseIn client:load distance={32}>
-      <p class="skills-intro">{skillIntro}</p>
-      <ul class="skills-legend" aria-label="Legend">
-        <li><span class="skills-dot" aria-hidden="true"></span>Used in real work</li>
-        <li><span class="skills-dot skills-dot--open" aria-hidden="true"></span>Studying now</li>
-      </ul>
-    </RiseIn>
+      <p class="sk-arena-foot">
+        {ordinal(arenaProfile.globalRank)} on the global board, from{" "}
+        {arenaProfile.submissions.toLocaleString("en-US")} submitted attacks and{" "}
+        {arenaProfile.uniqueBreaks} unique breaks.{" "}
+        <a href={arenaProfile.href} target="_blank" rel="noopener noreferrer">
+          See my Arena profile<span aria-hidden="true"> ↗</span>
+        </a>
+      </p>
+    </div>
 
-    <div class="skills-grid">
-      {skillGroups.map((group, i) => (
-        <RiseIn client:load distance={48} delay={i * 0.08} className={`skills-col skills-col--${group.key}`}>
-          <div class="skills-col-label">{group.label}</div>
-          <h3 class="skills-col-title">{group.title}</h3>
-          <p class="skills-col-blurb">{group.blurb}</p>
-          {group.key === "break" && (
-            <a
-              class="skills-arena"
-              href={arenaProfile.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="skills-arena-head">
-                <span>{arenaProfile.name}</span>
-                <span aria-hidden="true">↗</span>
-              </span>
-              <span class="skills-arena-stats">
-                {arenaProfile.stats.map((stat) => (
-                  <span class="skills-arena-stat">
-                    <span class="skills-arena-value">{stat.value}</span>
-                    <span class="skills-arena-label">{stat.label}</span>
-                  </span>
-                ))}
-              </span>
-              <span class="skills-arena-note">{arenaProfile.note}</span>
-            </a>
-          )}
-          <ul class="skills-list">
+    <div class="sk-spread">
+      {skillGroups.map((group) => (
+        <div class={`sk-col sk-col--${group.key}`}>
+          <h3 class="sk-col-title">{group.title}</h3>
+          <ul class="sk-list">
             {group.items.map((item) => (
-              <li class={`skills-item skills-item--${item.level}`}>
-                <span
-                  class={`skills-dot${item.level === "studying" ? " skills-dot--open" : ""}`}
-                  aria-hidden="true"
-                ></span>
-                <span class="skills-name">{item.name}</span>
-                <span class="skills-proof">
-                  <span class="visually-hidden">{item.level === "studying" ? "— " : "— used in "}</span>
-                  {item.proof}
-                </span>
+              <li class={`sk-item${item.studying ? " is-studying" : ""}`}>
+                <span class="sk-name">{item.name}</span>
+                <span class="sk-proof">{item.studying ? "studying now" : item.proof}</span>
               </li>
             ))}
           </ul>
-        </RiseIn>
+        </div>
       ))}
     </div>
+
+    <p class="sk-bridge">{skillBridge}</p>
   </div>
 </section>

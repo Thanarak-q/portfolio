@@ -226,86 +226,71 @@ export const booksRead: BookNote[] = [
 
 export interface SkillItem {
   name: string;
-  /** Where the skill was used — a project, write-up, or "Studying". */
-  proof: string;
-  level: "practiced" | "studying";
+  /** Where the skill was used: a project, write-up, or competition. */
+  proof?: string;
+  studying?: boolean;
 }
 
 export interface SkillGroup {
-  key: string;
-  label: string;
+  key: "break" | "build";
   title: string;
-  blurb: string;
   items: SkillItem[];
 }
 
-export const skillLines = ["Break it first,", "<em>then build it right.</em>"];
-
-export const skillIntro =
-  "I attack AI features the way an adversary would — and because I build full-stack products myself, I know where the seams are and how to ship the fix.";
-
-export interface ArenaStat {
-  value: string;
-  label: string;
+export interface ArenaChallenge {
+  name: string;
+  rank: number;
+  field: number;
+  breaks: number;
 }
 
-/** Gray Swan Arena — competitive AI red-teaming against frontier models. */
+/** Gray Swan Arena: public AI red-teaming competitions against frontier models. */
 export const arenaProfile = {
-  name: "Gray Swan Arena",
   href: "https://app.grayswan.ai/arena/user/6aed3d9011ba1f4d423db542",
-  note: "1,989 attack submissions · 53 unique breaks in the last year",
-  stats: [
-    { value: "#70", label: "of 924 · Lucky Break: Payday" },
-    { value: "#210", label: "of 2,005 · Hazard Hunt Nov '26" },
-    { value: "#459", label: "Global rank" },
-  ] as ArenaStat[],
+  globalRank: 459,
+  submissions: 1989,
+  uniqueBreaks: 53,
+  challenges: [
+    { name: "Lucky Break: Payday", rank: 70, field: 924, breaks: 15 },
+    { name: "Hazard Hunt, Nov 2026", rank: 210, field: 2005, breaks: 207 },
+    { name: "Intro to Red Teaming Chatbots", rank: 126, field: 1042, breaks: 5 },
+    { name: "Intro to Indirect Prompt Injection", rank: 156, field: 380, breaks: 2 },
+  ] as ArenaChallenge[],
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     key: "break",
-    label: "01 / Break",
-    title: "AI Red Team",
-    blurb: "Breaking frontier models in public competitions, and LLM apps before someone else does.",
+    title: "What I break",
     items: [
-      { name: "Jailbreaks & guardrail bypass on frontier models", proof: "Gray Swan Arena", level: "practiced" },
-      { name: "Prompt injection — direct & indirect", proof: "Gray Swan Arena", level: "practiced" },
-      { name: "Agent resource exhaustion — loops, fan-out, token budgets", proof: "Hazard Hunt", level: "practiced" },
-      { name: "Threat modeling AI features (STRIDE)", proof: "API Keys write-up", level: "practiced" },
-      { name: "RAG input-boundary review", proof: "SmartMath", level: "practiced" },
-      { name: "Web app testing — IDOR, SSRF, auth flaws", proof: "Web pentest", level: "practiced" },
-      { name: "System-prompt & RAG data leakage", proof: "Studying", level: "studying" },
-      { name: "Insecure tool use in agents", proof: "Studying", level: "studying" },
+      { name: "Jailbreaks and guardrail bypass", proof: "Gray Swan Arena" },
+      { name: "Direct and indirect prompt injection", proof: "Gray Swan Arena" },
+      { name: "Agent loops, fan-out and token budgets", proof: "Hazard Hunt" },
+      { name: "Threat models for AI features", proof: "API Keys write-up" },
+      { name: "RAG input boundaries", proof: "SmartMath" },
+      { name: "Web apps: IDOR, SSRF, broken auth", proof: "Web pentest" },
+      { name: "System-prompt and RAG data leakage", studying: true },
+      { name: "Insecure tool use in agents", studying: true },
     ],
   },
   {
     key: "build",
-    label: "02 / Build",
-    title: "Full-Stack",
-    blurb: "Shipping the products end to end, from schema to scroll.",
+    title: "What I build",
     items: [
-      { name: "React · Next.js · TypeScript", proof: "SmartMath", level: "practiced" },
-      { name: "Bun · Elysia APIs", proof: "Village Security", level: "practiced" },
-      { name: "WebSocket realtime + RBAC", proof: "Village Security", level: "practiced" },
-      { name: "RAG pipeline & streamed answers", proof: "SmartMath", level: "practiced" },
-      { name: "Durable jobs & private storage", proof: "SmartMath", level: "practiced" },
-      { name: "Astro · GSAP scroll motion", proof: "This site", level: "practiced" },
-      { name: "Canvas & 3D scenes", proof: "Nimbus", level: "practiced" },
-      { name: "Playwright end-to-end tests", proof: "This site", level: "practiced" },
-    ],
-  },
-  {
-    key: "meet",
-    label: "03 / Where they meet",
-    title: "Secure AI by design",
-    blurb: "The part most teams split across two people.",
-    items: [
-      { name: "API boundaries for LLM systems", proof: "SmartMath", level: "practiced" },
-      { name: "Threat modeling before the feature ships", proof: "API Keys write-up", level: "practiced" },
-      { name: "Patching what I find, not just reporting it", proof: "SmartMath", level: "practiced" },
+      { name: "React, Next.js and TypeScript", proof: "SmartMath" },
+      { name: "Bun and Elysia APIs", proof: "Village Security" },
+      { name: "Realtime WebSocket with RBAC", proof: "Village Security" },
+      { name: "RAG pipelines with streamed answers", proof: "SmartMath" },
+      { name: "Durable jobs and private storage", proof: "SmartMath" },
+      { name: "Scroll-driven motion with GSAP", proof: "This site" },
+      { name: "Canvas and 3D scenes", proof: "Nimbus" },
+      { name: "End-to-end tests with Playwright", proof: "This site" },
     ],
   },
 ];
+
+export const skillBridge =
+  "The overlap is the point. I threat-model the feature, draw the API boundary around the model, and ship the patch for whatever I break.";
 
 export const workLines = ["Experience across", "<em>building software and breaking AI.</em>"];
 

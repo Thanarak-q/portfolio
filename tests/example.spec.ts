@@ -34,25 +34,22 @@ test("project section is removed", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Projects" })).toHaveCount(0);
 });
 
-test("skills section leads with AI red team and marks studying items", async ({
+test("skills section leads with AI red team and links the arena record", async ({
   page,
 }) => {
   await page.goto("/");
 
   await expect(page.getByRole("link", { name: "Skills" })).toHaveAttribute("href", "#skills");
+  await expect(page.locator("#skills h2")).toContainText("break their own rules");
 
-  const section = page.locator("#skills");
-  const titles = section.locator(".skills-col-title");
-  await expect(titles).toHaveText(["AI Red Team", "Full-Stack", "Secure AI by design"]);
+  await expect(page.locator(".sk-col-title")).toHaveText(["What I break", "What I build"]);
+  await expect(page.locator(".sk-col--break .sk-item").first()).toContainText("Jailbreaks");
+  await expect(page.locator(".sk-col--break .sk-item.is-studying")).not.toHaveCount(0);
 
-  const breakCol = section.locator(".skills-col--break");
-  await expect(breakCol.locator(".skills-item--practiced").first()).toContainText("Jailbreaks");
-  const arena = breakCol.locator("a.skills-arena");
+  await expect(page.locator(".sk-row")).toHaveCount(4);
+  const arena = page.getByRole("link", { name: /See my Arena profile/ });
   await expect(arena).toHaveAttribute("href", /app\.grayswan\.ai\/arena\/user\//);
   await expect(arena).toHaveAttribute("target", "_blank");
-  await expect(arena).toContainText("Gray Swan Arena");
-  await expect(breakCol.locator(".skills-item--studying")).not.toHaveCount(0);
-  await expect(section).not.toContainText(/%|★/);
 });
 
 test("writing section is parked", async ({ page }) => {
