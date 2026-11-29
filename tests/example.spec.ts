@@ -34,6 +34,14 @@ test("project section is removed", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Projects" })).toHaveCount(0);
 });
 
+test("writing section is parked", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator("#focus")).toHaveCount(0);
+  await expect(page.locator("#reading")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Writing" })).toHaveCount(0);
+});
+
 test("homepage does not disclose SmartMath infrastructure vendors", async ({
   page,
 }) => {
@@ -136,7 +144,8 @@ test("curriculum checker lets students plan missing required courses", async ({
   await expect(page.locator(".cc-term").filter({ hasText: "3/2564" })).toBeVisible();
 });
 
-test("writing section shows write-ups as a gallery linking to articles", async ({
+// Writing section is parked; re-enable with the section.
+test.skip("writing section shows write-ups as a gallery linking to articles", async ({
   page,
 }) => {
   await page.goto("/");

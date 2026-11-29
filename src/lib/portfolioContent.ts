@@ -96,7 +96,6 @@ export interface CaseStudy {
 
 export const navLinks: NavLink[] = [
   { href: "#about", label: "About" },
-  { href: "#focus", label: "Writing" },
   { href: "#work", label: "Work" },
 ];
 

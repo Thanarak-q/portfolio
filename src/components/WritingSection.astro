@@ -1,0 +1,36 @@
+---
+// Parked "02 — Writing" section (write-up gallery + reading shelf).
+// Not mounted on the homepage right now. To bring it back:
+//   import WritingSection from "../components/WritingSection.astro";
+//   place <WritingSection /> between interlude-1 and interlude-2 in index.astro,
+//   re-add { href: "#focus", label: "Writing" } to navLinks and the "focus"
+//   entry to sectionMap. The intro animation script in index.astro still
+//   targets [data-focus-intro] and is a no-op while this is unmounted.
+import WriteupGallery from "./WriteupGallery";
+import BookShelf from "./BookShelf";
+import { booksRead, focusItems } from "../lib/portfolioContent";
+---
+
+  <section id="focus" class="focus-loop">
+    <div class="focus-loop-intro wrap" data-focus-intro>
+      <div class="focus-loop-copy">
+        <div class="eyebrow" data-focus-intro-item>02 — Writing</div>
+        <h2 class="focus-loop-title" aria-label="Things I've written lately.">
+          <span class="focus-loop-title-row">
+            <span data-focus-intro-line>Things I've</span>
+          </span>
+          <span class="focus-loop-title-row focus-loop-title-row--accent">
+            <em data-focus-intro-line>written lately.</em>
+          </span>
+        </h2>
+        <p class="focus-loop-caption" data-focus-intro-item>
+          Write-ups on system design, threat modeling, and building with AI —
+          published on LinkedIn.
+        </p>
+      </div>
+    </div>
+
+    <WriteupGallery client:load items={focusItems} />
+
+    <BookShelf client:load books={booksRead} />
+  </section>
