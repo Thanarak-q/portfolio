@@ -34,6 +34,23 @@ test("project section is removed", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Projects" })).toHaveCount(0);
 });
 
+test("skills section leads with AI red team and marks studying items", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("link", { name: "Skills" })).toHaveAttribute("href", "#skills");
+
+  const section = page.locator("#skills");
+  const titles = section.locator(".skills-col-title");
+  await expect(titles).toHaveText(["AI Red Team", "Full-Stack", "Secure AI by design"]);
+
+  const breakCol = section.locator(".skills-col--break");
+  await expect(breakCol.locator(".skills-item--practiced").first()).toContainText("Threat modeling");
+  await expect(breakCol.locator(".skills-item--studying")).not.toHaveCount(0);
+  await expect(section).not.toContainText(/%|★/);
+});
+
 test("writing section is parked", async ({ page }) => {
   await page.goto("/");
 

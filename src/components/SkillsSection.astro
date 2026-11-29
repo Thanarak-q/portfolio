@@ -1,0 +1,47 @@
+---
+import { RiseIn, LineReveal } from "./Reveal";
+import { skillGroups, skillIntro, skillLines } from "../lib/portfolioContent";
+---
+
+<section id="skills" class="content skills">
+  <div class="wrap">
+    <RiseIn client:load distance={40}>
+      <div class="eyebrow">02 — Skills</div>
+    </RiseIn>
+
+    <LineReveal client:load className="big-statement skills-statement" lines={skillLines} />
+
+    <RiseIn client:load distance={32}>
+      <p class="skills-intro">{skillIntro}</p>
+      <ul class="skills-legend" aria-label="Legend">
+        <li><span class="skills-dot" aria-hidden="true"></span>Used in real work</li>
+        <li><span class="skills-dot skills-dot--open" aria-hidden="true"></span>Studying now</li>
+      </ul>
+    </RiseIn>
+
+    <div class="skills-grid">
+      {skillGroups.map((group, i) => (
+        <RiseIn client:load distance={48} delay={i * 0.08} className={`skills-col skills-col--${group.key}`}>
+          <div class="skills-col-label">{group.label}</div>
+          <h3 class="skills-col-title">{group.title}</h3>
+          <p class="skills-col-blurb">{group.blurb}</p>
+          <ul class="skills-list">
+            {group.items.map((item) => (
+              <li class={`skills-item skills-item--${item.level}`}>
+                <span
+                  class={`skills-dot${item.level === "studying" ? " skills-dot--open" : ""}`}
+                  aria-hidden="true"
+                ></span>
+                <span class="skills-name">{item.name}</span>
+                <span class="skills-proof">
+                  <span class="visually-hidden">{item.level === "studying" ? "— " : "— used in "}</span>
+                  {item.proof}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </RiseIn>
+      ))}
+    </div>
+  </div>
+</section>

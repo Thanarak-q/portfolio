@@ -7,6 +7,7 @@ import { RiseIn, LineReveal } from "../components/Reveal";
 import PyramidFlip from "../components/PyramidFlip";
 import RoleSlide from "../components/RoleSlide";
 import ProjectReel from "../components/ProjectReel";
+import SkillsSection from "../components/SkillsSection.astro";
 import {
   aboutLines,
   aboutStats,
@@ -55,6 +56,9 @@ import {
   <PyramidFlip client:load />
   <RoleSlide client:load />
 
+  <!-- SKILLS -->
+  <SkillsSection />
+
   <!-- INTERLUDE 1 -->
   <div id="interlude-1">
   <SlideUpClip
@@ -89,7 +93,7 @@ import {
   <section id="work" class="content">
     <div class="wrap">
       <RiseIn client:load distance={40}>
-        <div class="eyebrow">02 — Experience</div>
+        <div class="eyebrow">03 — Experience</div>
       </RiseIn>
 
       <LineReveal
@@ -121,7 +125,7 @@ import {
     <div class="contact-bg-scrim" aria-hidden="true"></div>
 
     <div class="wrap">
-      <div class="eyebrow">03 — Contact</div>
+      <div class="eyebrow">04 — Contact</div>
 
       <h2 class="big-statement" set:html={contactLines.join(" ")} />
 
@@ -168,7 +172,8 @@ import {
       { id: "hero", label: "Intro" },
       { id: "about", label: "About" },
       { id: "role-slide", label: "About" },
-      { id: "interlude-1", label: "About" },
+      { id: "skills", label: "Skills" },
+      { id: "interlude-1", label: "Skills" },
       { id: "interlude-2", label: "Work" },
       { id: "work", label: "Work" },
       { id: "contact", label: "Contact" },

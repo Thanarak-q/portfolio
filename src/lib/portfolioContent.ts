@@ -96,6 +96,7 @@ export interface CaseStudy {
 
 export const navLinks: NavLink[] = [
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#work", label: "Work" },
 ];
 
@@ -220,6 +221,71 @@ export const booksRead: BookNote[] = [
     note: "Clarifies the distinction between penetration testing and red teaming: a pentest finds vulnerabilities within scope, while a red-team exercise pursues an objective and tests detection and response.",
     palette: "ink",
     spineWidth: "lg",
+  },
+];
+
+export interface SkillItem {
+  name: string;
+  /** Where the skill was used — a project, write-up, or "Studying". */
+  proof: string;
+  level: "practiced" | "studying";
+}
+
+export interface SkillGroup {
+  key: string;
+  label: string;
+  title: string;
+  blurb: string;
+  items: SkillItem[];
+}
+
+export const skillLines = ["Break it first,", "<em>then build it right.</em>"];
+
+export const skillIntro =
+  "I attack AI features the way an adversary would — and because I build full-stack products myself, I know where the seams are and how to ship the fix.";
+
+export const skillGroups: SkillGroup[] = [
+  {
+    key: "break",
+    label: "01 / Break",
+    title: "AI Red Team",
+    blurb: "Finding how LLM apps fail before someone else does.",
+    items: [
+      { name: "Threat modeling AI features (STRIDE)", proof: "API Keys write-up", level: "practiced" },
+      { name: "RAG input-boundary review", proof: "SmartMath", level: "practiced" },
+      { name: "Web app testing — IDOR, SSRF, auth flaws", proof: "Web pentest", level: "practiced" },
+      { name: "Prompt injection — direct & indirect", proof: "Studying", level: "studying" },
+      { name: "Jailbreaks & guardrail bypass", proof: "Studying", level: "studying" },
+      { name: "System-prompt & RAG data leakage", proof: "Studying", level: "studying" },
+      { name: "Insecure tool use in agents", proof: "Studying", level: "studying" },
+    ],
+  },
+  {
+    key: "build",
+    label: "02 / Build",
+    title: "Full-Stack",
+    blurb: "Shipping the products end to end, from schema to scroll.",
+    items: [
+      { name: "React · Next.js · TypeScript", proof: "SmartMath", level: "practiced" },
+      { name: "Bun · Elysia APIs", proof: "Village Security", level: "practiced" },
+      { name: "WebSocket realtime + RBAC", proof: "Village Security", level: "practiced" },
+      { name: "RAG pipeline & streamed answers", proof: "SmartMath", level: "practiced" },
+      { name: "Durable jobs & private storage", proof: "SmartMath", level: "practiced" },
+      { name: "Astro · GSAP scroll motion", proof: "This site", level: "practiced" },
+      { name: "Canvas & 3D scenes", proof: "Nimbus", level: "practiced" },
+      { name: "Playwright end-to-end tests", proof: "This site", level: "practiced" },
+    ],
+  },
+  {
+    key: "meet",
+    label: "03 / Where they meet",
+    title: "Secure AI by design",
+    blurb: "The part most teams split across two people.",
+    items: [
+      { name: "API boundaries for LLM systems", proof: "SmartMath", level: "practiced" },
+      { name: "Threat modeling before the feature ships", proof: "API Keys write-up", level: "practiced" },
+      { name: "Patching what I find, not just reporting it", proof: "SmartMath", level: "practiced" },
+    ],
   },
 ];
 
