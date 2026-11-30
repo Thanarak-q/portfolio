@@ -1,6 +1,7 @@
 ---
 import OverflowScene from "./OverflowScene";
-import { arenaProfile, skillGroups } from "../lib/portfolioContent";
+import SkillIcon from "./SkillIcon.astro";
+import { arenaProfile, skillIcons } from "../lib/portfolioContent";
 
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"];
@@ -47,21 +48,14 @@ const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank 
       </p>
     </div>
 
-    <div class="sk-spread">
-      {skillGroups.map((group) => (
-        <div class={`sk-col sk-col--${group.key}`}>
-          <h3 class="sk-col-title">{group.title}</h3>
-          <ul class="sk-list">
-            {group.items.map((item) => (
-              <li class={`sk-item${item.studying ? " is-studying" : ""}`}>
-                <span class="sk-name">{item.name}</span>
-                <span class="sk-proof">{item.studying ? "studying" : item.proof}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <ul class="sk-icons">
+      {skillIcons.map((item) => (
+        <li class="sk-icon">
+          <SkillIcon name={item.icon} />
+          <span class="sk-icon-label">{item.label}</span>
+          <span class="sk-icon-proof">{item.proof}</span>
+        </li>
       ))}
-    </div>
-
+    </ul>
   </div>
 </section>

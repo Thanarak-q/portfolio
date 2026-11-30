@@ -1,0 +1,140 @@
+---
+// Cut-paper style skill icons: flat orange shapes, ink accents, no outlines.
+// Edges are deliberately a little uneven so they read as hand-cut.
+interface Props {
+  name:
+    | "jailbreak"
+    | "injection"
+    | "loops"
+    | "threat"
+    | "rag"
+    | "pentest"
+    | "frontend"
+    | "realtime"
+    | "motion";
+}
+const { name } = Astro.props;
+const O = "var(--sk-orange)";
+const K = "var(--sk-ink)";
+---
+
+<svg class="sk-icon-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  {name === "jailbreak" && (
+    <g>
+      {/* popped shackle */}
+      <path d="M38 52 C36 30 46 18 62 18 C76 18 84 28 85 40" fill="none" stroke={K} stroke-width="9" stroke-linecap="round" transform="rotate(-18 62 40)" />
+      {/* lock body */}
+      <path d="M27 51 L92 47 C95 47 97 49 97 52 L99 96 C99 100 96 102 93 102 L30 104 C26 104 24 101 24 98 L23 56 C23 53 24 51 27 51 Z" fill={O} />
+      {/* crack */}
+      <path d="M58 58 L66 70 L56 78 L66 90 L60 100" fill="none" stroke={K} stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "injection" && (
+    <g>
+      {/* speech bubble */}
+      <path d="M18 30 C18 22 24 18 32 18 L86 16 C95 16 100 21 100 29 L101 66 C101 74 96 79 88 79 L56 80 L36 98 L39 80 L31 80 C23 80 18 75 18 67 Z" fill={O} />
+      {/* syringe */}
+      <g transform="rotate(-38 70 58)">
+        <rect x="52" y="50" width="44" height="15" rx="2" fill={K} />
+        <rect x="96" y="54" width="10" height="7" fill={K} />
+        <rect x="106" y="47" width="5" height="21" rx="1.5" fill={K} />
+        <path d="M52 57.5 L26 57.5" stroke={K} stroke-width="3.5" stroke-linecap="round" />
+        <rect x="58" y="53" width="20" height="9" fill="var(--sk-paper)" opacity="0.85" />
+      </g>
+    </g>
+  )}
+
+  {name === "loops" && (
+    <g>
+      {/* thick looping arrow */}
+      <path d="M89.4 43 A34 34 0 1 1 71.6 28" fill="none" stroke={O} stroke-width="16" />
+      <path d="M90 34.5 L66 42 L77 13 Z" fill={O} />
+      {/* little agent in the loop */}
+      <rect x="49" y="49" width="22" height="20" rx="4" fill={K} />
+      <circle cx="56" cy="58" r="2.6" fill="var(--sk-paper)" />
+      <circle cx="64" cy="58" r="2.6" fill="var(--sk-paper)" />
+      <path d="M60 49 L60 43" stroke={K} stroke-width="3" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "threat" && (
+    <g>
+      {/* shield */}
+      <path d="M60 12 C72 20 86 23 99 22 C101 52 96 86 61 108 C25 88 18 56 20 23 C34 24 48 20 60 12 Z" fill={O} />
+      {/* eye */}
+      <path d="M31 60 C42 44 78 44 90 60 C78 76 42 76 31 60 Z" fill={K} />
+      <circle cx="60.5" cy="60" r="9" fill="var(--sk-paper)" />
+      <circle cx="61" cy="60" r="4.5" fill={K} />
+    </g>
+  )}
+
+  {name === "rag" && (
+    <g>
+      {/* stacked documents */}
+      <path d="M30 22 L76 18 L80 86 L34 90 Z" fill={O} opacity="0.55" transform="rotate(-8 55 54)" />
+      <path d="M26 26 L72 24 L74 94 L28 96 Z" fill={O} />
+      <path d="M36 40 L62 39" stroke={K} stroke-width="4" stroke-linecap="round" />
+      <path d="M36 52 L58 51.5" stroke={K} stroke-width="4" stroke-linecap="round" />
+      {/* magnifier */}
+      <circle cx="76" cy="70" r="17" fill="none" stroke={K} stroke-width="8" />
+      <path d="M88 83 L103 99" stroke={K} stroke-width="10" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "pentest" && (
+    <g>
+      {/* legs */}
+      <g stroke={K} stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M40 58 L22 50" /><path d="M38 72 L18 74" /><path d="M42 86 L26 98" />
+        <path d="M80 58 L98 50" /><path d="M82 72 L102 74" /><path d="M78 86 L94 98" />
+        <path d="M52 30 L44 16" /><path d="M68 30 L76 16" />
+      </g>
+      {/* head */}
+      <path d="M46 36 C46 26 74 26 74 36 L74 40 L46 40 Z" fill={K} />
+      {/* body */}
+      <path d="M60 38 C82 38 88 58 86 76 C84 94 72 104 60 104 C47 104 35 94 34 76 C33 58 39 38 60 38 Z" fill={O} />
+      <path d="M60 40 L60 102" stroke={K} stroke-width="3.5" />
+      <circle cx="49" cy="64" r="4.5" fill={K} />
+      <circle cx="71" cy="80" r="4.5" fill={K} />
+    </g>
+  )}
+
+  {name === "frontend" && (
+    <g transform="rotate(-4 60 60)">
+      {/* browser window */}
+      <path d="M16 26 C16 22 19 20 23 20 L98 18 C101 18 104 21 104 24 L104 94 C104 98 101 100 97 100 L22 101 C18 101 16 98 16 95 Z" fill={O} />
+      <path d="M16 26 C16 22 19 20 23 20 L98 18 C101 18 104 21 104 24 L104 36 L16 37 Z" fill={K} />
+      <circle cx="26" cy="28" r="3" fill={O} /><circle cx="35" cy="28" r="3" fill={O} />
+      {/* </> */}
+      <path d="M44 56 L32 68 L44 80" fill="none" stroke={K} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M76 56 L88 68 L76 80" fill="none" stroke={K} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M66 50 L54 86" stroke={K} stroke-width="7" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "realtime" && (
+    <g>
+      {/* bolt */}
+      <path d="M68 8 L28 66 L54 66 L44 112 L94 46 L66 46 L80 8 Z" fill={O} />
+      {/* sparks */}
+      <path d="M96 20 L104 12" stroke={K} stroke-width="5" stroke-linecap="round" />
+      <path d="M100 34 L112 32" stroke={K} stroke-width="5" stroke-linecap="round" />
+      <path d="M18 84 L8 92" stroke={K} stroke-width="5" stroke-linecap="round" />
+      <path d="M22 98 L16 110" stroke={K} stroke-width="5" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "motion" && (
+    <g>
+      {/* cube */}
+      <path d="M60 14 L100 34 L60 54 L20 34 Z" fill={O} opacity="0.7" />
+      <path d="M20 34 L60 54 L59 104 L21 84 Z" fill={O} />
+      <path d="M60 54 L100 34 L99 84 L59 104 Z" fill={K} />
+      {/* motion lines */}
+      <path d="M8 52 L4 52" stroke={K} stroke-width="4" stroke-linecap="round" />
+      <path d="M12 66 L2 66" stroke={K} stroke-width="4" stroke-linecap="round" />
+      <path d="M10 80 L5 80" stroke={K} stroke-width="4" stroke-linecap="round" />
+    </g>
+  )}
+</svg>

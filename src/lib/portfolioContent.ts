@@ -289,6 +289,25 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export interface SkillIconItem {
+  icon: "jailbreak" | "injection" | "loops" | "threat" | "rag" | "pentest" | "frontend" | "realtime" | "motion";
+  label: string;
+  proof: string;
+}
+
+/** Nine skills for the icon grid: six red-team, three build. */
+export const skillIcons: SkillIconItem[] = [
+  { icon: "jailbreak", label: "Jailbreaks", proof: "Gray Swan Arena" },
+  { icon: "injection", label: "Prompt injection", proof: "Gray Swan Arena" },
+  { icon: "loops", label: "Agent loops", proof: "Hazard Hunt" },
+  { icon: "threat", label: "Threat modeling", proof: "API Keys write-up" },
+  { icon: "rag", label: "RAG security", proof: "SmartMath" },
+  { icon: "pentest", label: "Web pentest", proof: "IDOR · SSRF · auth" },
+  { icon: "frontend", label: "React · Next.js", proof: "SmartMath" },
+  { icon: "realtime", label: "Realtime APIs", proof: "Village Security" },
+  { icon: "motion", label: "3D · motion", proof: "Nimbus · this site" },
+];
+
 export const workLines = ["Selected", "<em>work.</em>"];
 
 export const uiWorkIntro =

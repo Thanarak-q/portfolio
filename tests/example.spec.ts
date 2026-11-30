@@ -42,10 +42,10 @@ test("skills section leads with AI red team and links the arena record", async (
   await expect(page.getByRole("link", { name: "Skills" })).toHaveAttribute("href", "#skills");
   await expect(page.locator("#skills h2")).toContainText("Break the model");
 
-  await expect(page.locator(".sk-col-title")).toHaveText(["Break", "Build"]);
-  await expect(page.locator(".sk-col--break .sk-item").first()).toContainText("Jailbreaks");
-  await expect(page.locator(".sk-col--break .sk-item.is-studying")).not.toHaveCount(0);
 
+  const icons = page.locator(".sk-icon");
+  await expect(icons).toHaveCount(9);
+  await expect(icons.first()).toContainText("Jailbreaks");
   await expect(page.locator(".sk-row")).toHaveCount(4);
   const arena = page.getByRole("link", { name: /Arena profile/ });
   await expect(arena).toHaveAttribute("href", /app\.grayswan\.ai\/arena\/user\//);
