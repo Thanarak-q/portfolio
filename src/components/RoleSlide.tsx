@@ -19,14 +19,14 @@ type AnimType =
   | "popBounce";
 
 const ANIM_FOR_INDEX: AnimType[] = [
-  "fadeUp",     // 0  Currently
-  "popBounce",  // 1  AI Red Team
+  "fadeUp",     // 0  Break
+  "popBounce",  // 1  LLM Apps
   "rotateIn",   // 2  —
-  "slideLeft",  // 3  probing
-  "blurIn",     // 4  LLM Apps
-  "fadeDown",   // 5  for flaws
+  "slideLeft",  // 3  jailbreaks,
+  "blurIn",     // 4  Prompt Injection
+  "fadeDown",   // 5  agents
   "scaleIn",    // 6  ·
-  "swing",      // 7  and building
+  "swing",      // 7  Build
   "fadeUp",     // 8  Full-Stack
   "rotateIn",   // 9  products
   "popBounce",  // 10 ✺
@@ -248,20 +248,20 @@ export default function RoleSlide() {
         </svg>
 
         <div ref={lineRef} className="role-slide-line">
-          <span className="rs-word"  data-anim="0">Currently</span>
-          <span data-badge data-anim="1" className="rs-badge rs-badge--accent">AI&nbsp;Red&nbsp;Team</span>
+          <span className="rs-word"  data-anim="0">Break</span>
+          <span data-badge data-anim="1" className="rs-badge rs-badge--accent">LLM&nbsp;Apps</span>
 
           <span className="rs-sep"   data-anim="2">—</span>
 
-          <span className="rs-word"  data-anim="3">probing</span>
-          <span data-badge data-anim="4" className="rs-badge rs-badge--mute">LLM&nbsp;Apps</span>
-          <span className="rs-word"  data-anim="5">for&nbsp;flaws</span>
+          <span className="rs-word"  data-anim="3">jailbreaks,</span>
+          <span data-badge data-anim="4" className="rs-badge rs-badge--mute">Prompt&nbsp;Injection</span>
+          <span className="rs-word"  data-anim="5">agents</span>
 
           <span className="rs-sep"   data-anim="6">·</span>
 
           <span className="rs-word"  data-anim="7">
-            and&nbsp;<span className="rs-flair">
-              building
+            <span className="rs-flair">
+              Build
               <svg
                 className="rs-flair-line"
                 data-flair-line
