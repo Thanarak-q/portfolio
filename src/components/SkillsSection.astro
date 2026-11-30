@@ -1,52 +1,12 @@
 ---
-import OverflowScene from "./OverflowScene";
 import SkillIcon from "./SkillIcon.astro";
-import { arenaProfile, skillIcons } from "../lib/portfolioContent";
-
-const ordinal = (n: number) => {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n.toLocaleString("en-US")}${s[(v - 20) % 10] || s[v] || s[0]}`;
-};
-const topPercent = (rank: number, field: number) => Math.max(1, Math.ceil((rank / field) * 100));
+import { skillIcons } from "../lib/portfolioContent";
 ---
 
-<OverflowScene client:load />
-
-<section id="skills-record" class="sk content" aria-label="Skills and competition record">
+<section id="skills" class="sk content" aria-labelledby="sk-title">
   <div class="wrap">
-    <div class="sk-arena">
-      <div class="sk-arena-head">
-        <h3 class="sk-h3">Gray Swan Arena</h3>
-        <p class="sk-lede">AI red-teaming competitions · rank vs. full field</p>
-      </div>
-
-      <ol class="sk-board">
-        {arenaProfile.challenges.map((c) => (
-          <li class="sk-row" style={`--pos:${(c.rank / c.field) * 100}%`}>
-            <span class="sk-row-name">{c.name}</span>
-            <span class="sk-field" aria-hidden="true">
-              <span class="sk-field-line"></span>
-              <span class="sk-field-trail"></span>
-              <span class="sk-field-mark"></span>
-            </span>
-            <span class="sk-row-rank">
-              <strong>{ordinal(c.rank)}</strong> of {c.field.toLocaleString("en-US")}
-              <span class="sk-row-top">top {topPercent(c.rank, c.field)}%</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      <p class="sk-arena-foot">
-        <span>Global #{arenaProfile.globalRank}</span>
-        <span>{arenaProfile.submissions.toLocaleString("en-US")} attacks</span>
-        <span>{arenaProfile.uniqueBreaks} unique breaks</span>
-        <a href={arenaProfile.href} target="_blank" rel="noopener noreferrer">
-          Arena profile<span aria-hidden="true"> ↗</span>
-        </a>
-      </p>
-    </div>
+    <div class="eyebrow">02 — Skills</div>
+    <h2 id="sk-title" class="visually-hidden">Skills</h2>
 
     <ul class="sk-icons">
       {skillIcons.map((item) => (

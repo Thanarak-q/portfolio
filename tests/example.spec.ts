@@ -34,22 +34,14 @@ test("project section is removed", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Projects" })).toHaveCount(0);
 });
 
-test("skills section leads with AI red team and links the arena record", async ({
-  page,
-}) => {
+test("skills section is a nine-icon grid", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("link", { name: "Skills" })).toHaveAttribute("href", "#skills");
-  await expect(page.locator("#skills h2")).toContainText("Break the model");
-
-
-  const icons = page.locator(".sk-icon");
+  const icons = page.locator("#skills .sk-icon");
   await expect(icons).toHaveCount(9);
   await expect(icons.first()).toContainText("Jailbreaks");
-  await expect(page.locator(".sk-row")).toHaveCount(4);
-  const arena = page.getByRole("link", { name: /Arena profile/ });
-  await expect(arena).toHaveAttribute("href", /app\.grayswan\.ai\/arena\/user\//);
-  await expect(arena).toHaveAttribute("target", "_blank");
+  await expect(page.locator(".ovf, .sk-row")).toHaveCount(0);
 });
 
 test("writing section is parked", async ({ page }) => {
